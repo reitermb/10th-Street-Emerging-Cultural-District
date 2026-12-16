@@ -369,6 +369,40 @@
       max-width: 640px;
       text-align: center;
     }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid #c9d1d9;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+    .text-input:focus {
+      outline: 2px solid #005ea2;
+      border-color: transparent;
+    }
+    .radio-fieldset {
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+    .radio-fieldset legend {
+      padding: 0;
+    }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .radio-option input {
+      margin-right: 10px;
+      width: 18px;
+      height: 18px;
+      accent-color: #005ea2;
+    }
   </style>
 </head>
 <body>
@@ -506,7 +540,41 @@
           </li>
         </ul>
       </div>
+<!-- Required Email Field -->
+      <div class="question-block">
+        <label for="voterEmail" class="question-title">
+          Email Address<span class="req-star" aria-hidden="true">*</span>
+        </label>
+        <div class="question-desc">
+          Required to verify your vote.
+        </div>
+        <input
+          type="email"
+          id="voterEmail"
+          name="email"
+          class="text-input"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        />
+      </div>
 
+      <!-- Required Email Subscription Opt-in -->
+      <div class="question-block">
+        <fieldset class="radio-fieldset">
+          <legend class="question-title">
+            Would you like to subscribe to email updates about the cultural district?<span class="req-star" aria-hidden="true">*</span>
+          </legend>
+          <label class="radio-option">
+            <input type="radio" name="subscribe" value="Yes" required />
+            Yes, sign me up
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="subscribe" value="No" />
+            No
+          </label>
+        </fieldset>
+      </div>
       <div class="submit-row">
         <button type="submit" id="submitBtn" class="submit-btn" disabled>Submit Ranking</button>
         <span id="submitHint" class="submit-hint">Reorder at least one option to enable submission.</span>
@@ -734,7 +802,7 @@
       }
     });
 
-    // 6. Form Submission Handler
+ // 6. Form Submission Handler
     const form = document.getElementById('culturalSurvey');
 
     form.addEventListener('submit', function (e) {
@@ -744,12 +812,16 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Submitting...';
 
-  const rankedValues = Array.from(rankOptionsEl.children).map(el =>
+      const rankedValues = Array.from(rankOptionsEl.children).map(el =>
         el.querySelector('.option-label').textContent.trim()
       );
+      const emailInput = document.getElementById('voterEmail');
+      const subscribeVal = document.querySelector('input[name="subscribe"]:checked')?.value || "";
 
       const payload = {
-        question1: rankedValues
+        question1: rankedValues,
+        email: emailInput.value.trim(),
+        subscribe: subscribeVal
       };
 
       fetch("https://script.google.com/macros/s/AKfycbzoe9EdKsRc2KTQdOV65VcDz51gEMQ61IKQCdgzIRmO79L5l9whYVw9VOaUjwJLmpMRuQ/exec", {
