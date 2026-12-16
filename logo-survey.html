@@ -108,38 +108,36 @@
       background-color: #d0d7de !important;
     }
 
-    /* Card Header (Handle + Title/Description + Grouped Rank Controls) */
+    /* Card Top Row: Handle + Title + Grouped Rank Controls */
     .option-header {
       display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 10px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
     }
     .sortable-handle {
-      margin-top: 2px;
       color: #666;
       font-size: 1.15rem;
       display: inline-flex;
       flex-shrink: 0;
       touch-action: none;
     }
-    .option-text {
-      display: flex;
-      flex-direction: column;
+    .option-label {
       flex: 1;
       min-width: 0;
-    }
-    .option-label {
       font-weight: 600;
       font-size: 1.05rem;
       color: #1b1f23;
       line-height: 1.3;
     }
+
+    /* Full-Width Description Row */
     .option-desc {
+      display: block;
       font-size: 0.88rem;
       color: #555;
-      margin-top: 3px;
-      line-height: 1.4;
+      margin: 0 0 12px;
+      line-height: 1.45;
     }
 
     /* Grouped Rank Tag + Move Up/Down Control */
@@ -360,7 +358,6 @@
       font-weight: 600;
       text-align: center;
     }
-
     .lightbox-desc {
       color: #cbd5e1;
       margin-top: 6px;
@@ -409,7 +406,7 @@
 
   <div class="survey-container">
     <h1>Cultural District Logo Survey</h1>
-    <p>Help us choose the visual identity for the East 10th Street Cultural District! <br><br>Our graphic artist, a Little Flower resident who knows this area well, has created several logo concepts based on what neighbors told us during our community conversations this year. The logo the community selects will be used as the visual identity of the East 10th Street Cultural District organization going forward.<br><br>These are early concept drafts, so some details, including the word “emerging,” will change as our artist refines the winning design idea into a full set of final logo assets, including wordmarks and simple icons. Take a look at the options below and help us choose  the one that best represents our community.</p>
+    <p>Help us choose the visual identity for the East 10th Street Cultural District! <br><br>Our graphic artist, a Little Flower resident who knows this area well, has created several logo concepts based on what neighbors told us during our community conversations this year. The logo the community selects will be used as the visual identity of the East 10th Street Cultural District organization going forward.<br><br>These are early concept drafts, so some details, including the word “emerging,” will change as our artist refines the winning design idea into a full set of final logo assets, including wordmarks and simple icons. Take a look at the options below and help us choose the one that best represents our community.</p>
     <p>Voting runs Wednesday, Dec. 16 to Wednesday, Dec. 23.</p>
     <hr>
 
@@ -438,26 +435,24 @@
           <li class="sortable-item" data-value="Option A">
             <div class="option-header">
               <span class="sortable-handle" aria-hidden="true">☰</span>
-              <div class="option-text">
-                <span class="sr-only rank-sr"></span>
-                <span class="option-label">Street Car Theme</span>
-                <span class="option-desc">A streetcar recalls the Route 10 line that once connected these neighborhoods to downtown. Streetcars helped shape the area as a walkable, livable, transit-oriented suburb.</span>
-              </div>
+              <span class="sr-only rank-sr"></span>
+              <span class="option-label">Street Car Theme</span>
               <div class="rank-controls">
                 <span class="rank-tag" aria-hidden="true"></span>
                 <div class="move-controls">
-                  <button type="button" class="move-btn move-up" aria-label="Move Concept 1 — Street Car Theme up">↑</button>
-                  <button type="button" class="move-btn move-down" aria-label="Move Concept 1 — Street Car Theme down">↓</button>
+                  <button type="button" class="move-btn move-up" aria-label="Move Street Car Theme up">↑</button>
+                  <button type="button" class="move-btn move-down" aria-label="Move Street Car Theme down">↓</button>
                 </div>
               </div>
             </div>
+            <p class="option-desc">A streetcar recalls the Route 10 line that once connected these neighborhoods to downtown. Streetcars helped shape the area as a walkable, livable, transit-oriented suburb.</p>
             <div class="option-img-wrap">
               <img
                 class="option-img"
                 src="concepta.png"
                 alt="A black streetcar seen in profile recalls the East Tenth line that once connected these neighborhoods to downtown. East Tenth Street Emerging Cultural District is printed on its side."
               />
-              <button type="button" class="zoom-btn" aria-label="Expand Concept 1 — Street Car Theme image">
+              <button type="button" class="zoom-btn" aria-label="Expand Street Car Theme image">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="15 3 21 3 21 9"></polyline>
                   <polyline points="9 21 3 21 3 15"></polyline>
@@ -473,26 +468,24 @@
           <li class="sortable-item" data-value="Option B">
             <div class="option-header">
               <span class="sortable-handle" aria-hidden="true">☰</span>
-              <div class="option-text">
-                <span class="sr-only rank-sr"></span>
-                <span class="option-label">Neighborhood Flowers Theme</span>
-                <span class="option-desc">The flowers are from the logos of three neighborhoods that come together at 10th Street: a sunflower for Grace-Tuxedo Park, a rose for Emerson Heights, and a lily for Little Flower.</span>
-              </div>
+              <span class="sr-only rank-sr"></span>
+              <span class="option-label">Neighborhood Flowers Theme</span>
               <div class="rank-controls">
                 <span class="rank-tag" aria-hidden="true"></span>
                 <div class="move-controls">
-                  <button type="button" class="move-btn move-up" aria-label="Move Concept 2 — Neighborhood Flowers Theme up">↑</button>
-                  <button type="button" class="move-btn move-down" aria-label="Move Concept 2 — Neighborhood Flowers Theme down">↓</button>
+                  <button type="button" class="move-btn move-up" aria-label="Move Neighborhood Flowers Theme up">↑</button>
+                  <button type="button" class="move-btn move-down" aria-label="Move Neighborhood Flowers Theme down">↓</button>
                 </div>
               </div>
             </div>
+            <p class="option-desc">The flowers are from the logos of three neighborhoods that come together at 10th Street: a sunflower for Grace-Tuxedo Park, a rose for Emerson Heights, and a lily for Little Flower.</p>
             <div class="option-img-wrap">
               <img
                 class="option-img"
                 src="conceptb.png"
                 alt="A coat of arms made up of the profile of prominent 10th street buildings contains three flowers from the iconography of participating neighborhoods: a sunflower for Grace-Tuxedo Park, a rose for Emerson Heights, and a lily for Little Flower."
               />
-              <button type="button" class="zoom-btn" aria-label="Expand Concept 2 — Neighborhood Flowers Theme image">
+              <button type="button" class="zoom-btn" aria-label="Expand Neighborhood Flowers Theme image">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="15 3 21 3 21 9"></polyline>
                   <polyline points="9 21 3 21 3 15"></polyline>
@@ -508,26 +501,24 @@
           <li class="sortable-item" data-value="Option C">
             <div class="option-header">
               <span class="sortable-handle" aria-hidden="true">☰</span>
-              <div class="option-text">
-                <span class="sr-only rank-sr"></span>
-                <span class="option-label">Tiles Theme</span>
-                <span class="option-desc">A series of "tiles," each showing a different slice of East 10th Street. The tiles pictured include the Emerson Theater, a neighborhood home, a streetcar, a restaurant, a flower, J Clyde's, and more.</span>
-              </div>
+              <span class="sr-only rank-sr"></span>
+              <span class="option-label">Tiles Theme</span>
               <div class="rank-controls">
                 <span class="rank-tag" aria-hidden="true"></span>
                 <div class="move-controls">
-                  <button type="button" class="move-btn move-up" aria-label="Move Concept 3 — Tiles Theme up">↑</button>
-                  <button type="button" class="move-btn move-down" aria-label="Move Concept 3 — Tiles Theme down">↓</button>
+                  <button type="button" class="move-btn move-up" aria-label="Move Tiles Theme up">↑</button>
+                  <button type="button" class="move-btn move-down" aria-label="Move Tiles Theme down">↓</button>
                 </div>
               </div>
             </div>
+            <p class="option-desc">A series of "tiles," each showing a different slice of East 10th Street. The tiles pictured include the Emerson Theater, a neighborhood home, a streetcar, a restaurant, a flower, J Clyde's, and more.</p>
             <div class="option-img-wrap">
               <img
                 class="option-img"
                 src="conceptc.png"
                 alt="A series of tiles showing different slices of 10th street: The emerson theater, a home in the surrounding neighborhood, a streetcar, a restaurant."
               />
-              <button type="button" class="zoom-btn" aria-label="Expand Concept 3 — Tiles Theme image">
+              <button type="button" class="zoom-btn" aria-label="Expand Tiles Theme image">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="15 3 21 3 21 9"></polyline>
                   <polyline points="9 21 3 21 3 15"></polyline>
@@ -540,7 +531,8 @@
           </li>
         </ul>
       </div>
-<!-- Required Email Field -->
+
+      <!-- Required Email Field -->
       <div class="question-block">
         <label for="voterEmail" class="question-title">
           Email Address<span class="req-star" aria-hidden="true">*</span>
@@ -575,6 +567,7 @@
           </label>
         </fieldset>
       </div>
+
       <div class="submit-row">
         <button type="submit" id="submitBtn" class="submit-btn" disabled>Submit Ranking</button>
         <span id="submitHint" class="submit-hint">Reorder at least one option to enable submission.</span>
@@ -582,7 +575,7 @@
     </form>
   </div>
 
-<!-- Lightbox Modal -->
+  <!-- Lightbox Modal -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" aria-describedby="lightboxDesc">
     <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close image preview">&times;</button>
     <img id="lightboxImg" class="lightbox-img" src="" alt="" />
@@ -678,7 +671,7 @@
       }
     });
 
-  // 4. Keyboard-accessible Move Up / Move Down handlers (with quick slide animation)
+    // 4. Keyboard-accessible Move Up / Move Down handlers (with quick slide animation)
     function animateSwap(movedItem, moveFn) {
       const items = Array.from(rankOptionsEl.children);
 
@@ -749,7 +742,8 @@
         }
       }
     });
-// 5. Lightbox Logic (with focus restoration)
+
+    // 5. Lightbox Logic (with focus restoration)
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCaption = document.getElementById('lightboxCaption');
@@ -788,6 +782,7 @@
         openLightbox(img.src, img.alt, label, desc);
       });
     });
+
     lightboxClose.addEventListener('click', closeLightbox);
 
     lightbox.addEventListener('click', (e) => {
@@ -802,7 +797,7 @@
       }
     });
 
- // 6. Form Submission Handler
+    // 6. Form Submission Handler
     const form = document.getElementById('culturalSurvey');
 
     form.addEventListener('submit', function (e) {
