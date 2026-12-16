@@ -744,11 +744,9 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Submitting...';
 
-  const rankedValues = Array.from(rankOptionsEl.children).map(el => {
-        const value = el.getAttribute('data-value');
-        const title = el.querySelector('.option-label').textContent.trim();
-        return `${value}: ${title}`;
-      });
+  const rankedValues = Array.from(rankOptionsEl.children).map(el =>
+        el.querySelector('.option-label').textContent.trim()
+      );
 
       const payload = {
         question1: rankedValues
