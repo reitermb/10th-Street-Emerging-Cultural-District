@@ -97,24 +97,36 @@
       background-color: #d0d7de !important;
     }
 
-    /* Card Header (Rank Badge + Handle + Label) */
+    /* Card Header (Rank Badge + Handle + Title/Description) */
     .option-header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       margin-bottom: 10px;
     }
     .sortable-handle {
       margin-right: 10px;
+      margin-top: 2px;
       color: #666;
       font-size: 1.15rem;
       display: inline-flex;
       flex-shrink: 0;
       touch-action: none;
     }
+    .option-text {
+      display: flex;
+      flex-direction: column;
+    }
     .option-label {
       font-weight: 600;
       font-size: 1.05rem;
       color: #1b1f23;
+      line-height: 1.3;
+    }
+    .option-desc {
+      font-size: 0.88rem;
+      color: #555;
+      margin-top: 3px;
+      line-height: 1.4;
     }
 
     /* Automatic Rank Badges once user drags */
@@ -137,6 +149,7 @@
       font-weight: 700;
       border-radius: 50%;
       margin-right: 10px;
+      margin-top: 1px;
       flex-shrink: 0;
     }
 
@@ -144,7 +157,7 @@
     .option-img-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 16 / 7;
       background-color: #ffffff;
       border-radius: 6px;
       overflow: hidden;
@@ -189,7 +202,13 @@
       flex-shrink: 0;
     }
 
-    /* Submit Button */
+    /* Submit Button & Hint */
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
     .submit-btn {
       background-color: #005ea2;
       color: #fff;
@@ -206,6 +225,10 @@
     .submit-btn:disabled {
       background-color: #8c939c;
       cursor: not-allowed;
+    }
+    .submit-hint {
+      font-size: 0.88rem;
+      color: #666;
     }
 
     /* Success Card */
@@ -291,7 +314,8 @@
 
   <div class="survey-container">
     <h1>Cultural District Logo Survey</h1>
-    <p>Help us choose the visual identity for the East 10th Street Cultural District! Our graphic artist, a Little Flower resident who knows this area well, has created several logo concepts based on what neighbors told us during our community conversations. The logo you select will become the official look of the East 10th Street Cultural District organization going forward. These are early concepts, so some details, including the word “emerging,” may change as our artist refines the winning design into a full set of final logos. Take a look at the options below and cast your vote for the one that best represents our community.</p>
+    <p>Help us choose the visual identity for the East 10th Street Cultural District! Our graphic artist, a Little Flower resident who knows this area well, has created several logo concepts based on what neighbors told us during our community conversations this year. The logo the community selects will be selected as the visual identity of the East 10th Street Cultural District organization going forward. <br><br> These are early concepts, so some details, including the word “emerging,” may change as our artist refines the winning design into a full set of final logos. Take a look at the options below and cast your vote for the one that best represents our community.</p>
+    <p>Voting runs Wednesday, Dec. 16 to Wednesday, Dec. 23.</p>
 
     <!-- Thank-You / Success Screen -->
     <div id="successCard" class="success-card" style="display: none;">
@@ -315,7 +339,10 @@
           <li class="sortable-item" data-value="Option A">
             <div class="option-header">
               <span class="sortable-handle" aria-hidden="true">☰</span>
-              <span class="option-label">Concept A — Replace with Title</span>
+              <div class="option-text">
+                <span class="option-label">Concept 1 — Street Car Theme</span>
+                <span class="option-desc">A streetcar recalls the East Tenth line that once connected these neighborhoods to downtown. Streetcars helped shape the area, including Emerson Heights, which was built in the 1910s as a walkable, transit-oriented streetcar suburb.</span>
+              </div>
             </div>
             <div class="option-img-wrap">
               <img
@@ -339,7 +366,10 @@
           <li class="sortable-item" data-value="Option B">
             <div class="option-header">
               <span class="sortable-handle" aria-hidden="true">☰</span>
-              <span class="option-label">Concept B — Replace with Title</span>
+              <div class="option-text">
+                <span class="option-label">Concept 2 — Neighborhood Flowers Theme</span>
+                <span class="option-desc">Three flowers from the iconography of participating neighborhoods surrounding the district: a sunflower for Grace-Tuxedo Park, a rose for Emerson Heights, and a lily for Little Flower.</span>
+              </div>
             </div>
             <div class="option-img-wrap">
               <img
@@ -363,7 +393,10 @@
           <li class="sortable-item" data-value="Option C">
             <div class="option-header">
               <span class="sortable-handle" aria-hidden="true">☰</span>
-              <span class="option-label">Concept C — Replace with Title</span>
+              <div class="option-text">
+                <span class="option-label">Concept 3 — Tiles Theme</span>
+                <span class="option-desc">A series of "tiles," each showing a different slice of East 10th Street. The tiles pictured include the Emerson Theater, a neighborhood home, a streetcar, a restaurant, a flower, J Clyde's, and more.</span>
+              </div>
             </div>
             <div class="option-img-wrap">
               <img
@@ -385,7 +418,10 @@
         </ul>
       </div>
 
-      <button type="submit" id="submitBtn" class="submit-btn">Submit Ranking</button>
+      <div class="submit-row">
+        <button type="submit" id="submitBtn" class="submit-btn" disabled>Submit Ranking</button>
+        <span id="submitHint" class="submit-hint">Drag at least one option to enable submission.</span>
+      </div>
     </form>
   </div>
 
@@ -408,6 +444,10 @@
 
     // 2. Initialize SortableJS
     const rankOptionsEl = document.getElementById('rankOptions');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitHint = document.getElementById('submitHint');
+    let hasRanked = false;
+
     Sortable.create(rankOptionsEl, {
       animation: 150,
       delay: 120,
@@ -419,6 +459,11 @@
       chosenClass: 'sortable-chosen',
       onEnd: function (evt) {
         evt.to.classList.add('has-ranked');
+        if (!hasRanked) {
+          hasRanked = true;
+          submitBtn.disabled = false;
+          submitHint.style.display = 'none';
+        }
       }
     });
 
@@ -471,10 +516,10 @@
 
     // 4. Form Submission Handler
     const form = document.getElementById('culturalSurvey');
-    const submitBtn = document.getElementById('submitBtn');
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (!hasRanked) return;
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Submitting...';
@@ -486,7 +531,6 @@
         question1: rankedValues
       };
 
-      // Update URL if pointing this survey to a new Google Apps Script endpoint
       fetch("https://script.google.com/macros/s/AKfycbzoe9EdKsRc2KTQdOV65VcDz51gEMQ61IKQCdgzIRmO79L5l9whYVw9VOaUjwJLmpMRuQ/exec", {
         method: "POST",
         mode: "no-cors",
